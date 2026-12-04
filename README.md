@@ -6,14 +6,7 @@ au2mator - Self Service Portal is providing a Frontend to trigger your Microsoft
 - <a href="https://www.au2mator.com/AzureAutomation/?utm_source=github&utm_medium=social&utm_campaign=AZURE_StartVM&utm_content=Readme" target="_blank">Azure Automation</a>
 - <a href="https://www.au2mator.com/Powershell/?utm_source=github&utm_medium=social&utm_campaign=AZURE_StartVM&utm_content=Readme" target="_blank">Powershell</a>
 
-
 Start an Azure VM via Azure REST API and au2mator - Self Service Portal
-
-
-
-
-# Demo
-![Demo](/DEMO/AZUREStartVM.gif)
 
 # Getting Started
 
@@ -26,8 +19,6 @@ Start an Azure VM via Azure REST API and au2mator - Self Service Portal
 4. See all other Azure Solutions in our <a href="https://au2mator.com/Azure/?utm_source=github&utm_medium=social&utm_campaign=AZURE_StartVM&utm_content=Readme">Showcase Gallery</a>
 
 5. See our <a href="https://au2mator.com/blog/?utm_source=github&utm_medium=social&utm_campaign=AZURE_StartVM&utm_content=Readme">Blog</a> for more Details
-
-
 
 # Contribute
 
