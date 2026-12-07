@@ -7,6 +7,7 @@
 # v 1.0 Initial Release
 # v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, a2m_ variables, KeyVault/Stored/Other authentication,
 #       multi language mails via Graph API or SMTP, log levels)
+# v 2.1 Bugfixes: Teams $select escaped, provisioning state kept out of the return
 #
 # Init Release: 04.01.2022
 # Last Update: 07.12.2026
@@ -1074,7 +1075,8 @@ Function Send-TeamsCard ($ServiceName, $Recipient, $RequestID, $RequestStatus, $
     if ($ToChannel) {
         Write-au2matorLog -Type INFO -Text "Send Card to Channel"
         #Get ID for the Team
-        $URLgetteamid = "https://graph.microsoft.com/v1.0/groups?$select=id,resourceProvisioningOptions,displayName"
+        # Fix v2.1: $select was expanded as an (empty) variable inside the double quoted URL, escaped it
+        $URLgetteamid = "https://graph.microsoft.com/v1.0/groups?`$select=id,resourceProvisioningOptions,displayName"
         $TeamID = ((Invoke-RestMethod -Method GET -Uri $URLgetteamid  -Headers $headers).value | Where-Object -property displayName -value $TeamName -eq).id
 
 
@@ -1246,7 +1248,8 @@ try {
                     Write-au2matorLog -Type INFO -Text "Check if state is Succeeded"
                     $URL_Status = "https://management.azure.com$($VMfromSub.value.id)?api-version=2022-08-01"
                     $Result = invoke-RestMethod -Method GET -URI $URL_Status -headers $headers
-                    $result.properties.provisioningState
+                    # Fix v2.1: the provisioning state was written to the output stream on every poll (part of the au2mator return), log it instead
+                    Write-au2matorLog -Type INFO -Text "provisioningState: $($result.properties.provisioningState)"
                     Start-Sleep -Seconds 6
                     $count++
 
